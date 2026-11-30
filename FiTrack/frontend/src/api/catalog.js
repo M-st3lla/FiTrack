@@ -29,8 +29,10 @@ export async function fetchWorkouts() {
             desc: workout.description,
             icon: presentation?.icon ?? "🏋️",
             level: presentation?.level,
+            levels: presentation?.levels ?? ["beginner", "intermediate", "advanced"],
             duration: presentation?.duration,
             burn: presentation?.burn,
+            equipment: presentation?.equipment ?? ["no-gym", "gym"],
             exercises: workout.exercises.map(formatExercise),
         };
     }));

@@ -62,6 +62,44 @@ export default function Dashboard() {
         )
         : 0;
 
+    const completedDates = [...new Set(
+        sessions.filter((session) => session.done && session.date).map((session) => session.date)
+    )].sort();
+
+    let streak = 0;
+    if (completedDates.length) {
+        const cursor = new Date(`${completedDates[completedDates.length - 1]}T12:00:00`);
+        const today = new Date();
+        today.setHours(12, 0, 0, 0);
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        if (cursor < yesterday) {
+            streak = 0;
+        } else {
+        const dateSet = new Set(completedDates);
+        while (dateSet.has([
+            cursor.getFullYear(),
+            String(cursor.getMonth() + 1).padStart(2, "0"),
+            String(cursor.getDate()).padStart(2, "0"),
+        ].join("-"))) {
+            streak += 1;
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        }
+    }
+
+    const completedCount = sessions.filter((session) => session.done).length;
+    const badges = [
+        { label: "First move", earned: completedCount >= 1 },
+        { label: "3-day streak", earned: streak >= 3 },
+        { label: "Weekly five", earned: completedCount >= 5 },
+    ];
+
+    const [challengeJoined, setChallengeJoined] = useState(() =>
+        window.localStorage.getItem("fitrack-wellness-challenge") === "joined"
+    );
+
     const levelLabel = {
         beginner: "Beginner",
         intermediate: "Intermediate",
@@ -267,6 +305,54 @@ export default function Dashboard() {
                         )}
                     </section>
                 </>
+            )}
+
+            {plan && (
+                <section className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr]">
+                    <div className="border border-[#271C5E]/10 p-5">
+                        <p className="eyebrow text-[#f86d29]">Consistency</p>
+                        <div className="mt-3 flex items-end gap-3">
+                            <strong className="text-5xl font-black">{streak}</strong>
+                            <span className="pb-1 text-sm font-bold">day streak</span>
+                        </div>
+                        <div className="mt-5 flex flex-wrap gap-2">
+                            {badges.map((badge) => (
+                                <span
+                                    key={badge.label}
+                                    className={`rounded-full border px-3 py-1.5 text-xs font-bold ${
+                                        badge.earned
+                                            ? "border-[#f86d29] bg-[#f86d29] text-[#271C5E]"
+                                            : "border-[#271C5E]/15 text-[#271C5E]/40"
+                                    }`}
+                                >
+                                    {badge.earned ? "✓ " : ""}{badge.label}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="border border-[#271C5E]/10 p-5">
+                        <p className="eyebrow text-[#4023CE]">Campus wellness challenge</p>
+                        <h2 className="mt-2 text-2xl font-black">Move 5 times this week</h2>
+                        <p className="mt-2 text-sm text-[#271C5E]/55">
+                            Complete five sessions. {challengeJoined ? "Your challenge is joined on this device." : "Join and track it from your dashboard."}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                const next = !challengeJoined;
+                                setChallengeJoined(next);
+                                window.localStorage.setItem(
+                                    "fitrack-wellness-challenge",
+                                    next ? "joined" : "left"
+                                );
+                            }}
+                            className="mt-4 rounded-full border border-[#4023CE] px-4 py-2 text-sm font-bold text-[#4023CE]"
+                        >
+                            {challengeJoined ? "Leave challenge" : "Join challenge"}
+                        </button>
+                    </div>
+                </section>
             )}
 
             {/* Weekly schedule */}

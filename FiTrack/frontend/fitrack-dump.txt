@@ -1,0 +1,1280 @@
+=== package.json ===
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.21.1",
+    "lucide-react": "^1.79.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^3.10.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "vite": "^8.3.6"
+  }
+}
+=== src/index.css ===
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #271C5E;
+  background: var(--fitrack-paper);
+  font-size: 17px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --fitrack-orange: #f86d29;
+  --fitrack-ink: #271C5E;
+  --fitrack-purple: #4023CE;
+  --fitrack-paper: #f1e9dc;
+  --fitrack-copy: #271C5E;
+  --fitrack-muted: rgba(39, 28, 94, .55);
+  --fitrack-rule: rgba(39, 28, 94, .15);
+  --fitrack-surface: #f8f2e8;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--fitrack-paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(64, 35, 206, .055) 1px, transparent 1.3px),
+    radial-gradient(ellipse at 88% 8%, rgba(248, 109, 41, .07), transparent 32%);
+  background-size: 28px 28px, auto;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.fitness-field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #d8d5e8;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.7rem 0;
+  outline: none;
+}
+.fitness-field option {
+  color: var(--fitrack-ink);
+  background-color: var(--fitrack-surface);
+}
+.fitness-field::placeholder {
+  color: var(--fitrack-muted);
+  opacity: 1;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #171326;
+  color: #f5f2ff;
+  --fitrack-paper: #171326;
+  --fitrack-copy: #f5f2ff;
+  --fitrack-muted: rgba(245, 242, 255, .62);
+  --fitrack-rule: rgba(255, 255, 255, .16);
+  --fitrack-surface: #28223a;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root,
+html[data-theme="dark"] #root > div {
+  background-color: var(--fitrack-paper);
+  color: var(--fitrack-copy);
+}
+html:not([data-theme="dark"]) #root > div {
+  background-color: var(--fitrack-paper);
+  color: var(--fitrack-copy);
+}
+html[data-theme="dark"] header,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] [class*="bg-[#f7f7fb]"] {
+  background-color: var(--fitrack-paper);
+}
+html[data-theme="dark"] [class~="bg-white"],
+html[data-theme="dark"] [class~="bg-white/90"] {
+  background-color: var(--fitrack-surface);
+}
+html:not([data-theme="dark"]) [class~="bg-white"],
+html:not([data-theme="dark"]) [class~="bg-white/90"] {
+  background-color: var(--fitrack-surface) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(64, 35, 206, .045) 1px, transparent 1.3px),
+    radial-gradient(ellipse at 90% 10%, rgba(248, 109, 41, .07), transparent 38%);
+  background-size: 24px 24px, auto;
+}
+html:not([data-theme="dark"]) [class*="bg-[#f7f7fb]"] {
+  background-color: var(--fitrack-paper) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(64, 35, 206, .05) 1px, transparent 1.3px),
+    radial-gradient(ellipse at 90% 10%, rgba(248, 109, 41, .07), transparent 38%);
+  background-size: 26px 26px, auto;
+}
+html[data-theme="dark"] [class*="text-[#271C5E]"] {
+  color: var(--fitrack-copy);
+}
+html[data-theme="dark"] [class*="text-[#271C5E]/"] {
+  color: var(--fitrack-muted);
+}
+html[data-theme="dark"] [class*="bg-[#f86d29]"][class*="text-[#271C5E]"],
+html[data-theme="dark"] .button-orange {
+  color: #271C5E;
+}
+html[data-theme="dark"] [class*="text-slate-"] {
+  color: var(--fitrack-muted);
+}
+html[data-theme="dark"] .navbar-logout {
+  border: 1px solid var(--fitrack-rule);
+  background-color: var(--fitrack-surface);
+  color: var(--fitrack-copy);
+}
+html[data-theme="dark"] .navbar-logout:hover {
+  background-color: #3a334d;
+  color: var(--fitrack-copy);
+}
+html[data-theme="dark"] [class*="border-[#271C5E]"],
+html[data-theme="dark"] [class*="border-slate-"],
+html[data-theme="dark"] [class*="divide-slate-"] {
+  border-color: var(--fitrack-rule);
+}
+html[data-theme="dark"] .fitness-field {
+  border-bottom-color: var(--fitrack-rule);
+  color: var(--fitrack-copy);
+  background-color: var(--fitrack-surface);
+}
+html[data-theme="dark"] .fitness-field option {
+  color: var(--fitrack-copy);
+  background-color: var(--fitrack-surface);
+}
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .035) 1px, transparent 1.3px),
+    radial-gradient(ellipse at 88% 8%, rgba(248, 109, 41, .08), transparent 32%);
+}
+html[data-theme="dark"] .schedule-form .fitness-field {
+  border-bottom-color: rgba(255, 255, 255, .3);
+  color: white;
+}
+html[data-theme="dark"] .pathway-row:hover {
+  color: var(--fitrack-orange);
+}
+html[data-theme="dark"] .button-orange,
+html[data-theme="dark"] .home-ticker,
+html[data-theme="dark"] .nutrition-summary,
+html[data-theme="dark"] .about-capabilities,
+html[data-theme="dark"] .contact-callout {
+  color: #271C5E;
+}
+html[data-theme="dark"] .theme-toggle {
+  border-color: rgba(255, 255, 255, .24);
+  color: #f5f2ff;
+}
+html[data-theme="dark"] .theme-toggle:hover {
+  border-color: var(--fitrack-orange);
+  color: var(--fitrack-orange);
+}
+.fitness-field:focus {
+  border-bottom-color: var(--fitrack-orange);
+  box-shadow: 0 1px 0 var(--fitrack-orange);
+}
+
+.eyebrow {
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: .22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.home-page { width: 100%; }
+.home-hero {
+  position: relative;
+  height: calc(100svh - 132px);
+  min-height: 600px;
+  max-height: 820px;
+  overflow: hidden;
+  background: #271C5E;
+  color: white;
+}
+.home-hero-photo {
+  position: absolute;
+  inset: -18px;
+  background-image:
+    linear-gradient(90deg, rgba(39,28,94,.98) 0%, rgba(39,28,94,.82) 19%, rgba(39,28,94,.12) 66%, rgba(39,28,94,.5) 100%),
+    linear-gradient(0deg, rgba(39,28,94,.82) 0%, transparent 43%),
+    url("./assets/footer-couple-fit.jpg");
+  background-position: center, center, center;
+  background-size: cover, cover, cover;
+  background-repeat: no-repeat;
+  filter: saturate(.68) contrast(1.04);
+  transform: scale(1.03);
+  transition: background-position .12s ease-out;
+}
+.home-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 6vw, 6rem) 0;
+}
+.home-title {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 92%;
+  margin: 0;
+  transform: translate(-50%, -58%);
+  color: white;
+  font-size: clamp(5rem, 13.8vw, 12rem);
+  font-weight: 1000;
+  letter-spacing: -.09em;
+  line-height: .72;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 12px 40px rgba(24, 17, 58, .12);
+  pointer-events: none;
+}
+.home-title span { color: white; }
+.home-title b {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,.92);
+  font-weight: 1000;
+}
+.home-hero-description {
+  position: absolute;
+  z-index: 3;
+  left: clamp(2rem, 6vw, 6rem);
+  top: 70%;
+  max-width: 22rem;
+  color: rgba(255,255,255,.82);
+  font-size: clamp(.9rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+}
+.home-hero-mark {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1.5rem, 5vw, 5rem);
+  top: 7.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: white;
+  text-align: right;
+  transform: rotate(3deg);
+}
+.home-hero-mark > span { color: var(--fitrack-orange); font-size: .9rem; font-weight: 1000; letter-spacing: .2em; }
+.home-hero-mark b { margin-top: 1rem; font-size: clamp(2rem, 4vw, 4rem); font-weight: 1000; letter-spacing: -.08em; line-height: .8; }
+.home-hero-mark small { margin-top: 1rem; font-size: .75rem; font-weight: 800; letter-spacing: .15em; }
+.home-hero-bottom {
+  position: absolute;
+  z-index: 4;
+  left: clamp(2rem, 6vw, 6rem);
+  right: clamp(1.5rem, 5vw, 5rem);
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home-hero-index { color: rgba(255,255,255,.7); font-size: .8rem; font-weight: 800; letter-spacing: .15em; }
+.home-hero-index span { color: var(--fitrack-orange); }
+.home-hero-actions { display: flex; align-items: center; gap: .65rem; }
+.button-orange, .button-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  border-radius: 999px;
+  padding: .95rem 1.4rem;
+  font-size: .95rem;
+  font-weight: 900;
+  transition: transform .2s, background .2s;
+}
+.button-orange { background: var(--fitrack-orange); color: #271C5E; }
+.button-outline-light { border: 1px solid rgba(255,255,255,.4); color: white; }
+.button-orange:hover, .button-outline-light:hover { transform: translateY(-2px); }
+.home-ticker {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  overflow: hidden;
+  background: var(--fitrack-orange);
+  padding: 1rem 1.5rem;
+  color: #271C5E;
+  font-size: clamp(.85rem, 2vw, 1.3rem);
+  font-weight: 1000;
+  letter-spacing: .08em;
+}
+.home-ticker i { font-style: normal; }
+.pattern-mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  background: url("/fitrack-pattern.svg") center / cover no-repeat;
+}
+.home-ticker-mark { width: 1.15rem; height: 1.15rem; }
+.plan-note .pattern-mark { width: 1rem; height: 1rem; vertical-align: middle; }
+.nutrition-tip-mark { width: .9rem; height: .9rem; margin-top: .2rem; }
+.pathway-section {
+  display: grid;
+  gap: 3rem;
+  padding: clamp(4rem, 9vw, 8rem) clamp(2rem, 8vw, 8rem);
+  background: var(--fitrack-paper);
+}
+.pathway-heading h2, .home-plan-copy h2 {
+  margin-top: 1.2rem;
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  font-weight: 1000;
+  letter-spacing: -.08em;
+  line-height: .87;
+}
+.pathway-heading h2 span { color: var(--fitrack-orange); }
+.pathway-list { border-top: 1px solid var(--fitrack-rule); }
+.pathway-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr 1fr 2rem;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--fitrack-rule);
+  padding: 1.3rem .25rem;
+  transition: padding .2s, color .2s;
+}
+.pathway-row:hover { padding-right: .8rem; padding-left: .8rem; color: var(--fitrack-purple); }
+.pathway-number { color: var(--fitrack-orange); font-size: .85rem; font-weight: 900; }
+.pathway-name { font-size: clamp(1.4rem, 3vw, 2.7rem); font-weight: 1000; letter-spacing: -.06em; }
+.pathway-detail { color: var(--fitrack-muted); font-size: 1rem; }
+.pathway-arrow { justify-self: end; font-size: 1.3rem; }
+.home-plan {
+  display: grid;
+  gap: 2rem;
+  background: var(--fitrack-purple);
+  padding: clamp(2rem, 7vw, 6rem);
+  color: white;
+}
+.goal-auth-prompt {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.goal-auth-prompt-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(15, 11, 31, .76);
+}
+.goal-auth-prompt-panel {
+  position: relative;
+  width: min(100%, 34rem);
+  border: 1px solid var(--fitrack-rule);
+  border-radius: 1.5rem;
+  background: var(--fitrack-surface);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--fitrack-copy);
+  box-shadow: 0 24px 80px -30px rgba(0, 0, 0, .7);
+}
+.goal-auth-prompt-panel h2 {
+  margin-top: .75rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 1000;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+.goal-auth-prompt-panel > p:not(.eyebrow) {
+  margin-top: 1rem;
+  color: var(--fitrack-muted);
+  line-height: 1.65;
+}
+.goal-auth-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.goal-auth-prompt-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fitrack-rule);
+  border-radius: 999px;
+  padding: .95rem 1.4rem;
+  color: var(--fitrack-copy);
+  font-size: .95rem;
+  font-weight: 900;
+}
+.goal-auth-prompt-login:hover {
+  border-color: var(--fitrack-orange);
+  color: var(--fitrack-orange);
+}
+.goal-auth-prompt-close {
+  margin-top: 1.25rem;
+  color: var(--fitrack-muted);
+  font-size: .9rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.goal-auth-prompt-close:hover { color: var(--fitrack-orange); }
+.home-plan-copy h2 span { color: var(--fitrack-orange); }
+.home-plan-copy > p:not(.eyebrow) { max-width: 28rem; margin-top: 1.5rem; color: rgba(255,255,255,.7); line-height: 1.7; }
+.plan-note { margin-top: 2rem; color: rgba(255,255,255,.85); font-size: 1rem; font-weight: 800; }
+.plan-note span { margin-right: .5rem; color: var(--fitrack-orange); }
+.home-plan-form .fitness-form { max-width: none; }
+.theme-toggle {
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  border: 1px solid rgba(39, 28, 94, .2);
+  border-radius: 999px;
+  padding: .5rem .75rem;
+  color: var(--fitrack-copy);
+  font-size: .9rem;
+  font-weight: 800;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.theme-toggle:hover { border-color: var(--fitrack-orange); color: var(--fitrack-orange); }
+
+@media (min-width: 900px) {
+  .pathway-section { grid-template-columns: .8fr 1.2fr; }
+  .home-plan { grid-template-columns: .9fr 1.1fr; align-items: center; }
+}
+@media (max-width: 640px) {
+  .home-hero { height: calc(100svh - 124px); min-height: 560px; max-height: none; }
+  .home-hero-photo {
+    inset: -10px;
+    background-image:
+      linear-gradient(90deg, rgba(39,28,94,.94), rgba(39,28,94,.38)),
+      linear-gradient(0deg, rgba(39,28,94,.88), transparent 50%),
+      url("./assets/footer-couple-fit.jpg");
+    background-position: center, center, 58% center;
+  }
+  .home-hero-copy { padding: 3.5rem 1.5rem 0; }
+  .home-title { top: 42%; width: 94%; font-size: clamp(4.2rem, 20vw, 7rem); line-height: .82; }
+  .home-title b { -webkit-text-stroke-width: 1.5px; }
+  .home-hero-description { left: 1.5rem; right: 1.5rem; top: 58%; max-width: 18rem; }
+  .home-hero-mark { right: 1.5rem; top: auto; bottom: 8.5rem; }
+  .home-hero-mark b { font-size: 1.7rem; }
+  .home-hero-mark small { display: none; }
+  .home-hero-bottom { left: 1.5rem; right: 1.5rem; bottom: 1.25rem; align-items: flex-end; }
+  .home-hero-actions { flex-direction: column-reverse; align-items: flex-end; }
+  .home-hero-actions .button-outline-light { display: none; }
+  .home-hero-index { font-size: .65rem; }
+  .home-ticker { justify-content: flex-start; white-space: nowrap; }
+  .pathway-section { padding: 4rem 1.5rem; }
+  .pathway-row { grid-template-columns: 2rem 1fr 1.5rem; }
+  .pathway-detail { display: none; }
+  .home-plan { padding: 3rem 1.5rem; }
+}
+
+.workout-image { display: block; background-color: var(--fitrack-ink); background-position: center; background-size: cover; }
+.workout-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem); align-items: end; gap: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--fitrack-rule); padding-bottom: 1.5rem; }
+.workout-type-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.workout-filter-chip { border: 1px solid var(--fitrack-rule); border-radius: 999px; padding: .65rem 1rem; color: var(--fitrack-muted); font-size: .9rem; font-weight: 800; transition: border-color .2s, color .2s, background-color .2s; }
+.workout-filter-chip:hover { border-color: var(--fitrack-orange); color: var(--fitrack-ink); }
+.workout-filter-chip.is-active { border-color: var(--fitrack-ink); background-color: var(--fitrack-ink); color: white; }
+.workout-level-filter { display: block; }
+.workout-level-filter .eyebrow { display: block; margin-bottom: .35rem; }
+.workout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; align-items: start; }
+.workout-card { overflow: hidden; border: 1px solid var(--fitrack-rule); border-radius: 1.2rem; background: var(--fitrack-surface); box-shadow: 0 16px 42px -34px rgba(39, 28, 94, .55); }
+.workout-card-visual { position: relative; min-height: 210px; overflow: hidden; background: var(--fitrack-ink); }
+.workout-card-image { position: absolute; inset: 0; transition: transform .35s ease; }
+.workout-card:hover .workout-card-image { transform: scale(1.04); }
+.workout-card-index { position: absolute; top: 1rem; left: 1rem; color: white; font-size: .9rem; font-weight: 900; letter-spacing: .15em; }
+.workout-level-badge { position: absolute; bottom: 1rem; left: 1rem; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(39,28,94,.74); padding: .4rem .8rem; color: white; font-size: .82rem; font-weight: 800; }
+.workout-card-content { padding: clamp(1.1rem, 3vw, 1.5rem); }
+.workout-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
+.workout-card-heading h2 { margin-top: .3rem; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 1000; letter-spacing: -.055em; line-height: 1; }
+.workout-goal-badge { flex: 0 0 auto; border-radius: 999px; background: var(--fitrack-orange); padding: .45rem .7rem; color: var(--fitrack-ink); font-size: .8rem; font-weight: 900; }
+.workout-card-description { margin-top: .8rem; color: var(--fitrack-muted); font-size: .98rem; line-height: 1.6; }
+.workout-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; border-block: 1px solid var(--fitrack-rule); margin-top: 1.1rem; padding: .85rem 0; }
+.workout-stats span { display: flex; flex-direction: column; gap: .25rem; color: var(--fitrack-muted); font-size: .78rem; font-weight: 800; }
+.workout-stats b { color: var(--fitrack-copy); font-size: .98rem; letter-spacing: -.02em; }
+.workout-exercise-details { margin-top: .8rem; }
+.workout-exercise-details summary { display: flex; justify-content: space-between; gap: .8rem; cursor: pointer; padding: .55rem 0; font-size: .9rem; font-weight: 850; }
+.workout-exercise-details summary span:last-child { color: var(--fitrack-muted); font-size: .82rem; font-weight: 650; }
+.workout-exercises { display: grid; gap: .2rem; margin-top: .4rem; }
+.workout-exercises li { display: flex; justify-content: space-between; gap: .75rem; border-top: 1px solid var(--fitrack-rule); padding: .65rem 0; font-size: .9rem; font-weight: 750; }
+.workout-exercises small { color: var(--fitrack-muted); font-size: .82rem; text-align: right; }
+.workout-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+.workout-secondary-link { border: 1px solid var(--fitrack-rule); border-radius: 999px; padding: .75rem 1rem; text-align: center; font-size: .88rem; font-weight: 850; transition: border-color .2s, color .2s; }
+.workout-secondary-link:hover { border-color: var(--fitrack-orange); color: var(--fitrack-orange); }
+.workout-empty { border-block: 1px solid var(--fitrack-rule); padding: 2rem 0; color: var(--fitrack-muted); }
+.workout-mini-image { width: 2.8rem; height: 2.8rem; flex: 0 0 auto; overflow: hidden; border-radius: .65rem; }
+.nutrition-summary { margin: 2rem 0 3rem; background: var(--fitrack-orange); padding: clamp(1.5rem, 4vw, 3rem); color: var(--fitrack-ink); }
+.nutrition-summary p { max-width: 58rem; margin-top: .75rem; font-size: clamp(1.35rem, 3vw, 2.5rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; }
+.nutrition-foods li { padding-block: 1.2rem; }
+.nutrition-tips { align-self: start; background: var(--fitrack-ink); padding: 2rem; color: white; }
+.schedule-page { min-width: 0; }
+.schedule-layout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.schedule-form {
+  display: grid;
+  align-content: start;
+  gap: 1.35rem;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 1.4rem;
+  background-color: var(--fitrack-ink);
+  padding: clamp(1.35rem, 4vw, 2.5rem);
+  color: white;
+  box-shadow: 0 24px 60px -42px rgba(39, 28, 94, .8);
+}
+.schedule-form-heading {
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+  padding-bottom: 1.2rem;
+}
+.schedule-form-heading .eyebrow,
+.schedule-sessions-heading .eyebrow { color: var(--fitrack-orange); }
+.schedule-form-heading h2 {
+  margin-top: .55rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 1000;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+.schedule-form-heading > p:last-child {
+  max-width: 31rem;
+  margin-top: .65rem;
+  color: rgba(255, 255, 255, .68);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.schedule-field { display: block; min-width: 0; }
+.schedule-field-label {
+  display: block;
+  color: rgba(255, 255, 255, .94);
+  font-size: .92rem;
+  font-weight: 850;
+}
+.schedule-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .45rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: .75rem;
+  background: rgba(255, 255, 255, .08);
+  padding: .72rem .85rem;
+  color: white;
+  color-scheme: dark;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.schedule-input:focus {
+  border-color: var(--fitrack-orange);
+  background: rgba(255, 255, 255, .12);
+  box-shadow: 0 0 0 3px rgba(248, 109, 41, .18);
+}
+.schedule-input option {
+  background: var(--fitrack-surface);
+  color: var(--fitrack-copy);
+}
+.schedule-fieldset { min-width: 0; border: 0; padding: 0; }
+.schedule-form-hint {
+  margin-top: .35rem;
+  color: rgba(255, 255, 255, .65);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.schedule-day-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: .85rem;
+}
+.schedule-day-choice {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .6rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .8rem;
+  background: rgba(255, 255, 255, .045);
+  padding: .72rem .8rem;
+  color: rgba(255, 255, 255, .82);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 750;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.schedule-day-choice:hover { border-color: var(--fitrack-orange); }
+.schedule-day-choice.is-selected {
+  border-color: var(--fitrack-orange);
+  background: rgba(248, 109, 41, .15);
+  color: white;
+}
+.schedule-day-checkbox {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  accent-color: var(--fitrack-orange);
+}
+.schedule-time-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .85rem;
+}
+.schedule-time-fields legend { grid-column: 1 / -1; margin-bottom: -.2rem; }
+.schedule-time-label {
+  display: block;
+  color: rgba(255, 255, 255, .68);
+  font-size: .82rem;
+  font-weight: 750;
+}
+.schedule-alert {
+  border: 1px solid transparent;
+  border-radius: .8rem;
+  padding: .85rem 1rem;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.schedule-alert-error {
+  border-color: rgba(255, 160, 145, .38);
+  background: rgba(185, 55, 55, .2);
+  color: #ffe0db;
+}
+.schedule-alert-auth {
+  border-color: rgba(248, 109, 41, .38);
+  background: rgba(248, 109, 41, .12);
+  color: rgba(255, 255, 255, .9);
+}
+.schedule-auth-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .6rem; }
+.schedule-auth-link {
+  color: var(--fitrack-orange);
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.schedule-auth-link:hover { color: #ffad7b; }
+.schedule-alert-success {
+  border-color: rgba(248, 109, 41, .4);
+  background: rgba(248, 109, 41, .12);
+  color: #ffd2b8;
+}
+.schedule-submit {
+  display: inline-flex;
+  min-height: 3.2rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fitrack-orange);
+  padding: .85rem 1.2rem;
+  color: var(--fitrack-ink);
+  cursor: pointer;
+  font-size: .96rem;
+  font-weight: 950;
+  transition: transform .2s, background-color .2s, box-shadow .2s;
+}
+.schedule-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ff8c53;
+  box-shadow: 0 10px 24px -16px rgba(248, 109, 41, .9);
+}
+.schedule-submit:disabled { cursor: not-allowed; opacity: .58; }
+.schedule-rest-note {
+  margin-top: -.5rem;
+  color: rgba(255, 255, 255, .62);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.schedule-sessions {
+  min-width: 0;
+  align-self: start;
+  border: 1px solid var(--fitrack-rule);
+  border-top: 4px solid var(--fitrack-orange);
+  border-radius: 1.4rem;
+  background: var(--fitrack-surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--fitrack-copy);
+  box-shadow: 0 20px 55px -45px rgba(39, 28, 94, .65);
+}
+.schedule-sessions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--fitrack-rule);
+  padding-bottom: 1rem;
+}
+.schedule-sessions-heading h2 {
+  margin-top: .3rem;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 1000;
+  letter-spacing: -.055em;
+}
+.schedule-session-count {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fitrack-orange);
+  color: var(--fitrack-ink);
+  font-size: .85rem;
+  font-weight: 950;
+}
+.schedule-empty-state {
+  display: flex;
+  min-height: 9rem;
+  align-items: center;
+  margin-top: 1.2rem;
+  border: 1px dashed var(--fitrack-rule);
+  border-radius: 1rem;
+  background-image:
+    url("/fitrack-pattern.svg"),
+    radial-gradient(ellipse at 90% 15%, rgba(248, 109, 41, .11), transparent 46%);
+  background-position: right center, center;
+  background-size: 7rem auto, cover;
+  background-repeat: no-repeat;
+  padding: 1.2rem;
+  color: var(--fitrack-muted);
+  font-size: .93rem;
+  line-height: 1.6;
+}
+.schedule-session-list { display: grid; gap: .7rem; margin-top: 1.2rem; }
+.schedule-session-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  border: 1px solid var(--fitrack-rule);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .025);
+  padding: .85rem;
+}
+.schedule-session-identity { display: flex; min-width: 0; align-items: center; gap: .8rem; }
+.schedule-session-copy { min-width: 0; }
+.schedule-session-title {
+  overflow-wrap: anywhere;
+  color: var(--fitrack-copy);
+  font-size: .98rem;
+  font-weight: 900;
+}
+.schedule-session-details {
+  margin-top: .2rem;
+  color: var(--fitrack-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.schedule-remove-button {
+  flex: 0 0 auto;
+  border: 1px solid var(--fitrack-rule);
+  border-radius: 999px;
+  padding: .5rem .75rem;
+  color: var(--fitrack-muted);
+  font-size: .78rem;
+  font-weight: 850;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.schedule-remove-button:hover {
+  border-color: var(--fitrack-orange);
+  background: rgba(248, 109, 41, .1);
+  color: var(--fitrack-orange);
+}
+.schedule-guest-note {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin: -1.5rem 0 2rem;
+  border: 1px solid var(--fitrack-rule);
+  border-left: 4px solid var(--fitrack-orange);
+  border-radius: .9rem;
+  background: var(--fitrack-surface);
+  padding: .85rem 1rem;
+  color: var(--fitrack-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.schedule-guest-note strong { color: var(--fitrack-copy); }
+.schedule-guest-mark {
+  color: var(--fitrack-orange);
+  font-size: 1.2rem;
+  font-weight: 1000;
+  letter-spacing: -.06em;
+}
+.schedule-loading {
+  border: 1px solid var(--fitrack-rule);
+  border-radius: 1rem;
+  background: var(--fitrack-surface);
+  padding: 1.5rem;
+  color: var(--fitrack-muted);
+}
+.schedule-inline-error { color: #ffb7a8; font-size: .84rem; line-height: 1.5; }
+.dashboard-progress { margin-top: 2rem; background: var(--fitrack-purple); padding: clamp(1.5rem, 4vw, 2.5rem); color: white; }
+.dashboard-progress-track { height: .65rem; overflow: hidden; background: rgba(255,255,255,.2); }
+.dashboard-progress-track > div { height: 100%; background: var(--fitrack-orange); transition: width .3s ease; }
+.about-hero {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  background: var(--fitrack-ink);
+  padding: clamp(2.5rem, 8vw, 7rem);
+  color: white;
+}
+.about-hero::before {
+  position: absolute;
+  inset: 0 0 0 48%;
+  background-image:
+    linear-gradient(90deg, #271C5E 0%, rgba(39, 28, 94, .18) 58%, rgba(39, 28, 94, .12)),
+    url("https://images.pexels.com/photos/6455911/pexels-photo-6455911.jpeg?auto=compress&cs=tinysrgb&w=1600");
+  background-position: center, center;
+  background-size: cover, cover;
+  content: "";
+}
+.about-hero > .eyebrow { position: relative; z-index: 1; }
+.about-hero h1 {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.5rem;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  font-weight: 1000;
+  letter-spacing: -.09em;
+  line-height: .8;
+}
+.about-hero h1 span { color: var(--fitrack-orange); }
+.about-hero > p:last-of-type { position: relative; z-index: 1; max-width: 28rem; margin-top: 2rem; color: rgba(255,255,255,.7); line-height: 1.7; }
+.about-spark { position: absolute; top: 4%; right: 7%; width: clamp(12rem, 30vw, 28rem); aspect-ratio: 1; background: url("/fitrack-pattern.svg") center / cover no-repeat; opacity: .14; }
+.about-story { display: grid; gap: 2rem; padding: clamp(3rem, 8vw, 7rem) 0; }
+.about-story h2 { margin-top: 1rem; font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 1000; letter-spacing: -.08em; line-height: .9; }
+.about-story h2 span { color: var(--fitrack-purple); }
+.about-story-copy { max-width: 38rem; color: var(--fitrack-muted); font-size: 1.05rem; line-height: 1.8; }
+.about-story-copy p + p { margin-top: 1rem; }
+.about-capabilities { display: grid; gap: 2rem; background: var(--fitrack-orange); padding: clamp(2rem, 6vw, 5rem); color: var(--fitrack-ink); }
+.about-capabilities-title h2 { margin-top: 1rem; font-size: clamp(3rem, 7vw, 6rem); font-weight: 1000; letter-spacing: -.09em; line-height: .82; }
+.about-capabilities ul { border-top: 1px solid rgba(39,28,94,.25); }
+.about-capabilities li { display: grid; grid-template-columns: 2.5rem 1fr 1rem; gap: .75rem; align-items: center; border-bottom: 1px solid rgba(39,28,94,.25); padding: .8rem 0; font-size: .82rem; font-weight: 750; }
+.about-capabilities li span { font-size: .65rem; font-weight: 900; }
+.contact-layout { display: grid; gap: 2rem; }
+.contact-callout { position: relative; overflow: hidden; min-height: 340px; background: var(--fitrack-orange); padding: clamp(1.75rem, 5vw, 3.5rem); color: var(--fitrack-ink); }
+.contact-callout strong { position: relative; z-index: 1; display: block; margin-top: 1.5rem; font-size: clamp(3rem, 8vw, 6rem); font-weight: 1000; letter-spacing: -.09em; line-height: .78; }
+.contact-callout p { position: relative; z-index: 1; max-width: 17rem; margin-top: 1.5rem; font-size: .9rem; line-height: 1.6; }
+.contact-star { position: absolute; top: -1rem; right: -1rem; width: 16rem; aspect-ratio: 1; background: url("/fitrack-pattern.svg") center / cover no-repeat; opacity: .22; }
+.contact-form { width: 100%; max-width: 40rem; }
+@media (min-width: 768px) {
+  .schedule-layout { grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(2rem, 6vw, 6rem); }
+  .about-story { grid-template-columns: .8fr 1.2fr; align-items: start; }
+  .about-capabilities { grid-template-columns: .7fr 1.3fr; align-items: start; }
+  .contact-layout { grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(2rem, 6vw, 6rem); }
+}
+@media (max-width: 640px) {
+  .workout-filters { grid-template-columns: 1fr; }
+  .workout-card-visual { min-height: 185px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift-in { animation: lift-in .55s ease-out both; }
+  .lift-in-delay { animation: lift-in .55s .12s ease-out both; }
+}
+@keyframes lift-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.text-xs { font-size: .82rem; }
+.text-sm { font-size: .96rem; }
+.text-base { font-size: 1.08rem; }
+.text-lg { font-size: 1.25rem; }
+[class*="text-[11px]"] { font-size: .78rem !important; }
+
+.home-plan,
+.nutrition-summary,
+.nutrition-tips,
+.schedule-form,
+.dashboard-progress,
+.about-hero,
+.about-capabilities,
+.contact-callout,
+main.min-h-screen > div > section:first-child {
+  background-image:
+    url("/fitrack-pattern.svg"),
+    radial-gradient(ellipse at 85% 12%, rgba(255, 255, 255, .13), transparent 38%);
+  background-position: right center, center;
+  background-size: min(520px, 65%) 100%, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+html:not([data-theme="dark"]) :is(div, form, section, article)[class~="bg-white"],
+html:not([data-theme="dark"]) :is(div, form, section, article)[class~="bg-white/90"],
+html[data-theme="dark"] :is(div, form, section, article)[class~="bg-white"],
+html[data-theme="dark"] :is(div, form, section, article)[class~="bg-white/90"] {
+  background-image:
+    radial-gradient(ellipse at 86% 12%, rgba(248, 109, 41, .12), transparent 42%);
+  background-position: center, center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+html:not([data-theme="dark"]) :is(div, section, article)[class~="bg-[#f86d29]"],
+html:not([data-theme="dark"]) :is(div, section, article)[class~="bg-[#4023CE]"],
+html:not([data-theme="dark"]) :is(div, section, article)[class~="bg-[#271C5E]"],
+html[data-theme="dark"] :is(div, section, article)[class~="bg-[#f86d29]"],
+html[data-theme="dark"] :is(div, section, article)[class~="bg-[#4023CE]"],
+html[data-theme="dark"] :is(div, section, article)[class~="bg-[#271C5E]"] {
+  background-image:
+    url("/fitrack-pattern.svg"),
+    radial-gradient(ellipse at 86% 12%, rgba(255, 255, 255, .16), transparent 42%);
+  background-position: right center, center;
+  background-size: min(520px, 65%) 100%, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.pathway-section {
+  background-image:
+    url("/fitrack-pattern.svg"),
+    radial-gradient(ellipse at 85% 8%, rgba(248, 109, 41, .09), transparent 35%);
+  background-position: right center, center;
+  background-size: min(520px, 65%) 100%, cover;
+  background-repeat: no-repeat;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root,
+html[data-theme="dark"] #root > div {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .035) 1px, transparent 1.3px),
+    radial-gradient(ellipse at 88% 8%, rgba(248, 109, 41, .08), transparent 32%);
+  background-size: 28px 28px, auto;
+}
+
+html[data-theme="dark"] [class~="bg-white"],
+html[data-theme="dark"] [class~="bg-white/90"] {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .035) 1px, transparent 1.3px),
+    radial-gradient(ellipse at 90% 10%, rgba(248, 109, 41, .07), transparent 38%);
+  background-size: 24px 24px, auto;
+}
+
+main.min-h-screen > div > section:first-child {
+  background-image:
+    linear-gradient(90deg, rgba(39, 28, 94, .92), rgba(39, 28, 94, .48)),
+    url("https://images.pexels.com/photos/6455911/pexels-photo-6455911.jpeg?auto=compress&cs=tinysrgb&w=1400"),
+    url("/fitrack-pattern.svg"),
+    radial-gradient(ellipse at 85% 12%, rgba(255, 255, 255, .13), transparent 38%);
+  background-position: center, center, right center, center;
+  background-size: cover, cover, min(520px, 65%) 100%, cover;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+@media (max-width: 640px) {
+  .about-hero::before {
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, rgba(39, 28, 94, .94), rgba(39, 28, 94, .58)),
+      url("https://images.pexels.com/photos/6455911/pexels-photo-6455911.jpeg?auto=compress&cs=tinysrgb&w=1000");
+  }
+}=== src/App.jsx ===
+
+import { useEffect, useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+
+import { AppProvider, useApp } from "./context/AppContext";
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ThemeToggle from "./components/ThemeToggle";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Workouts from "./pages/Workouts";
+import Nutrition from "./pages/Nutrition";
+import Schedule from "./pages/Schedule";
+import Dashboard from "./pages/Dashboard";
+import Contact from "./pages/Contact";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
+function NotFound() {
+  return (
+    <div className="py-20 text-center">
+      <h1 className="text-3xl font-bold">Page not found</h1>
+      <Link
+        to="/"
+        className="mt-4 inline-block font-bold text-[#f86d29] underline"
+      >
+        Back home
+      </Link>
+    </div>
+  );
+}
+
+function getReturnPath(location) {
+  const from = location.state?.from;
+  if (!from || typeof from.pathname !== "string" || !from.pathname.startsWith("/")) {
+    return "/dashboard";
+  }
+  return `${from.pathname}${from.search || ""}${from.hash || ""}`;
+}
+
+function getReturnState(location) {
+  const returnState = {};
+  for (const key of ["goalDraft", "scheduleDraft"]) {
+    const value = location.state?.[key];
+    if (value && typeof value === "object") {
+      returnState[key] = value;
+    }
+  }
+  return Object.keys(returnState).length ? returnState : undefined;
+}
+
+function LoginPage() {
+  const { login } = useApp();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogin = async (formData) => {
+    await login(formData);
+    navigate(getReturnPath(location), {
+      replace: true,
+      state: getReturnState(location),
+    });
+  };
+
+  return <Login onLogin={handleLogin} authState={location.state} />;
+}
+
+function SignupPage() {
+  const { signup } = useApp();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSignup = async (formData) => {
+    await signup(formData);
+    navigate(getReturnPath(location), {
+      replace: true,
+      state: getReturnState(location),
+    });
+  };
+
+  return <Signup onSignup={handleSignup} authState={location.state} />;
+}
+
+function AppLayout({ isDarkMode, onToggleTheme }) {
+  const location = useLocation();
+
+  const isAuthPage = ["/login", "/signup", "/register"].includes(
+    location.pathname
+  );
+  const isHomePage = location.pathname === "/";
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#f7f7fb] text-[#271C5E]">
+      {!isAuthPage && (
+        <Navbar
+          isDarkMode={isDarkMode}
+          onToggleTheme={onToggleTheme}
+        />
+      )}
+
+      {isAuthPage && (
+        <div className="fixed right-4 top-4 z-50">
+          <ThemeToggle
+            isDarkMode={isDarkMode}
+            onToggle={onToggleTheme}
+          />
+        </div>
+      )}
+
+      <div
+        className={
+          isAuthPage
+            ? "flex-1"
+            : isHomePage
+              ? "w-full flex-1"
+            : "mx-auto w-full max-w-[1480px] flex-1 px-5 py-8 sm:px-8 lg:px-12"
+        }
+      >
+        <Routes>
+          <Route path="/" element={<Home />} />
+
+          {/* Authentication */}
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/register" element={<SignupPage />} />
+
+          {/* Main application */}
+          <Route path="/about" element={<About />} />
+          <Route path="/workouts" element={<Workouts />} />
+          <Route path="/nutrition" element={<Nutrition />} />
+          <Route path="/schedule" element={<Schedule />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/contact" element={<Contact />} />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+
+      {!isAuthPage && <Footer />}
+    </div>
+  );
+}
+
+export default function App() {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return window.localStorage.getItem("fitrack-theme") === "dark";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDarkMode ? "dark" : "light";
+    document.documentElement.style.colorScheme = isDarkMode ? "dark" : "light";
+
+    try {
+      window.localStorage.setItem(
+        "fitrack-theme",
+        isDarkMode ? "dark" : "light"
+      );
+    } catch {
+      // Theme remains active even if storage is unavailable.
+    }
+  }, [isDarkMode]);
+
+  return (
+    <AppProvider>
+      <BrowserRouter>
+        <AppLayout
+          isDarkMode={isDarkMode}
+          onToggleTheme={() =>
+            setIsDarkMode((current) => !current)
+          }
+        />
+      </BrowserRouter>
+    </AppProvider>
+  );
+}
+=== src/pages/Home.jsx ===
+import { Link } from "react-router-dom";
+import GoalForm from "../components/GoalForm";
+
+const pathways = [
+    ["/workouts", "01", "Train", "Find your next session"],
+    ["/nutrition", "02", "Fuel", "Eat for the work"],
+    ["/schedule", "03", "Show up", "Make time for you"],
+    ["/dashboard", "04", "Progress", "See every small win"],
+];
+
+export default function Home() {
+    return (
+        <main className="home-page">
+            <section className="home-hero">
+                <div className="home-hero-photo" aria-hidden="true" />
+                <div className="home-hero-copy">
+                    <p className="eyebrow text-white/75">A better routine starts here</p>
+                </div>
+                <h1 className="home-title" aria-label="FITRACK"><span>FI</span><b>TRACK</b></h1>
+                <p className="home-hero-description">
+                    Workouts, food and plans that fit your life. No noise. Just a clear next step.
+                </p>
+                <div className="home-hero-mark" aria-hidden="true">
+                    <span>YOUR PACE</span>
+                    <b>EVERY<br />DAY</b>
+                    <small>TRAINING / NUTRITION / PROGRESS</small>
+                </div>
+                <div className="home-hero-bottom">
+                    <div className="home-hero-index"><span>01</span> / EVERY DAY COUNTS</div>
+                    <div className="home-hero-actions">
+                        <Link to="/workouts" className="button-orange">Find your workout <span aria-hidden="true">↗</span></Link>
+                        <Link to="/dashboard" className="button-outline-light">My progress</Link>
+                    </div>
+                </div>
+            </section>
+
+            <div className="home-ticker" aria-label="Train, fuel, repeat">
+                <span>TRAIN</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>FUEL</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>REPEAT</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>SHOW UP</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>TRAIN</span>
+            </div>
+
+            <section className="pathway-section">
+                <div className="pathway-heading">
+                    <p className="eyebrow">The FiTrack method</p>
+                    <h2>GOOD DAYS<br /><span>ADD UP.</span></h2>
+                </div>
+                <div className="pathway-list">
+                    {pathways.map(([to, number, title, text]) => (
+                        <Link key={to} to={to} className="pathway-row">
+                            <span className="pathway-number">{number}</span>
+                            <span className="pathway-name">{title}</span>
+                            <span className="pathway-detail">{text}</span>
+                            <span className="pathway-arrow" aria-hidden="true">↗</span>
+                        </Link>
+                    ))}
+                </div>
+            </section>
+
+            <section id="start" className="home-plan">
+                <div className="home-plan-copy">
+                    <p className="eyebrow text-white/65">Start where you are</p>
+                    <h2>MAKE A PLAN.<br /><span>MAKE IT YOURS.</span></h2>
+                    <p>Set a goal that feels right for you. FiTrack will turn it into a weekly path you can actually follow.</p>
+                    <div className="plan-note"><span className="pattern-mark" aria-hidden="true" /> Small steps. Real momentum.</div>
+                </div>
+                <div className="home-plan-form"><GoalForm /></div>
+            </section>
+        </main>
+    );
+}
+=== TREE ===
+src:
+api
+App.jsx
+assets
+components
+context
+data
+index.css
+main.jsx
+pages
+utils
+
+src/components:
+Footer.jsx
+GoalForm.jsx
+Navbar.jsx
+PageHeader.jsx
+ThemeToggle.jsx
+WorkoutImage.jsx
+
+src/pages:
+About.jsx
+Contact.jsx
+Dashboard.jsx
+Home.jsx
+Login.jsx
+Nutrition.jsx
+Schedule.jsx
+Signup.jsx
+Workouts.jsx

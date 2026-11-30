@@ -485,7 +485,7 @@ export function AppProvider({ children }) {
             category_id: workout.backendId,
             session_date: date,
             start_time: item.time,
-            duration_min: workout.duration,
+            duration_min: item.durationMin ?? workout.duration,
           },
         });
 

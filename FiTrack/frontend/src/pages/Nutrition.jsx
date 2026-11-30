@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import { useApp } from "../context/AppContext";
 import { WORKOUTS } from "../data/workouts";
-import { NUTRITION } from "../data/nutrition";
+import { NUTRITION, PRICE_SOURCES } from "../data/nutrition";
 
 export default function Nutrition() {
     const { profile } = useApp();
@@ -42,8 +42,23 @@ export default function Nutrition() {
                     <ul className="mt-4 border-t border-[#271C5E]/10">
                         {data.foods.map((f) => (
                             <li key={f.name} className="grid gap-1 border-b border-[#271C5E]/10 py-4 sm:grid-cols-[1fr_1fr]">
-                                <p className="font-black"><span className="mr-3 text-[#f86d29]">↗</span>{f.name}</p>
-                                <p className="text-sm text-[#271C5E]/55">{f.why}</p>
+                                <div>
+                                    <p className="font-black"><span className="mr-3 text-[#f86d29]">↗</span>{f.name}</p>
+                                    <p className="mt-1 text-sm text-[#271C5E]/55">{f.why}</p>
+                                </div>
+                                <div className="text-sm">
+                                    <p className="font-bold text-[#4023CE]">
+                                        {f.price} <span className="font-medium text-[#271C5E]/55">/ {f.portion}</span>
+                                    </p>
+                                    <a
+                                        href={PRICE_SOURCES[f.source].url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="mt-1 inline-block text-xs text-[#271C5E]/55 underline underline-offset-2"
+                                    >
+                                        {PRICE_SOURCES[f.source].label}
+                                    </a>
+                                </div>
                             </li>
                         ))}
                     </ul>
@@ -63,8 +78,8 @@ export default function Nutrition() {
                 </section>
             </div>
 
-            <p className="mt-6 text-xs text-slate-500">
-                General guidance only, not medical advice. See a nutritionist for a personalised plan.
+            <p className="mt-6 text-xs leading-5 text-slate-500">
+                Prices are Nairobi/Preferred area reference estimates per portion, based on the linked reported retail ranges; actual prices vary by seller and date. General nutrition guidance only, not medical advice.
             </p>
         </div>
     );

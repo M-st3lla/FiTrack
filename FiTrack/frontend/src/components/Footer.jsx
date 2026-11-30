@@ -1,12 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import footerArtwork from "../assets/footer-couple-exercise.jpg";
+import socialLinks from "../data/socialLinks";
+import SocialIcon from "./SocialIcon";
 
 const footerLinks = [
   { label: "Home", to: "/" },
   { label: "Workouts", to: "/workouts" },
   { label: "Nutrition", to: "/nutrition" },
   { label: "Schedule", to: "/schedule" },
+  { label: "Blog", to: "/blog" },
 ];
 
 const companyLinks = [
@@ -89,11 +92,21 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-5 border-t border-white/15 pt-6 text-xs font-bold text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <span>FiTrack © {new Date().getFullYear()} · Train with purpose</span>
-          <div className="flex items-center gap-4" aria-label="Social links">
-            <a href="https://instagram.com" aria-label="Instagram" className="transition hover:text-[#f86d29]">IG</a>
-            <a href="https://linkedin.com" aria-label="LinkedIn" className="transition hover:text-[#f86d29]">LI</a>
-            <a href="https://youtube.com" aria-label="YouTube" className="transition hover:text-[#f86d29]">YT</a>
-          </div>
+          <nav aria-label="Social media" className="flex flex-wrap items-center gap-3 text-white/80">
+            {socialLinks.map(({ label, icon, href }) => (
+              <a
+                key={label}
+                href={href}
+                title={href}
+                aria-label={`${label} FiTrack profile`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full p-1 transition hover:text-[#f86d29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f86d29]"
+              >
+                <SocialIcon platform={icon} />
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

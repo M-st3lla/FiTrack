@@ -1,6 +1,8 @@
 import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 import { apiRequest } from "../api/client";
+import socialLinks from "../data/socialLinks";
+import SocialIcon from "../components/SocialIcon";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -63,6 +65,21 @@ export default function Contact() {
                     <span className="eyebrow">We’re here</span>
                     <strong>GOOD<br />ENERGY<br />ONLY.</strong>
                     <p>Send a note and help us make FiTrack better for your training routine.</p>
+                    <nav aria-label="Social media" className="relative z-10 mt-6 flex flex-wrap gap-3 text-[#f1e9dc]">
+                        {socialLinks.map(({ label, icon, href }) => (
+                            <a
+                                key={label}
+                                href={href}
+                                title={href}
+                                aria-label={`${label} FiTrack profile`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="rounded-full p-1 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            >
+                                <SocialIcon platform={icon} />
+                            </a>
+                        ))}
+                    </nav>
                     <span className="contact-star" aria-hidden="true" />
                 </aside>
                 <form onSubmit={onSubmit} noValidate className="contact-form space-y-5">

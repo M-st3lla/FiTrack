@@ -42,6 +42,7 @@ export default function Schedule() {
     const [saved, setSaved] = useState(false);
     const [saving, setSaving] = useState(false);
     const [authRequired, setAuthRequired] = useState(false);
+    const [examWeek, setExamWeek] = useState(draft?.examWeek ?? false);
 
     const availableWorkouts = isAuthenticated ? workouts : WORKOUTS;
     const visibleSessions = isAuthenticated ? sessions : [];
@@ -113,6 +114,12 @@ export default function Schedule() {
                     workoutId,
                     day,
                     time: times[day],
+                    durationMin: examWeek
+                        ? Math.min(
+                            25,
+                            availableWorkouts.find((item) => item.id === workoutId)?.duration ?? 25
+                        )
+                        : undefined,
                 }))
             );
 
@@ -170,6 +177,7 @@ export default function Schedule() {
             workoutId,
             availableDays,
             times,
+            examWeek,
         },
     };
 
@@ -248,6 +256,19 @@ export default function Schedule() {
                             {accountError}
                         </p>
                     )}
+
+                    <label className="schedule-day-choice is-selected">
+                        <input
+                            type="checkbox"
+                            checked={examWeek}
+                            onChange={(event) => {
+                                setExamWeek(event.target.checked);
+                                setSaved(false);
+                            }}
+                            className="schedule-day-checkbox"
+                        />
+                        <span>Exam week · 25-minute sessions</span>
+                    </label>
 
                     {/* Available days */}
                     <fieldset className="schedule-fieldset">

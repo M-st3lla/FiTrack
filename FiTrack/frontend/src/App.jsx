@@ -22,6 +22,7 @@ import Nutrition from "./pages/Nutrition";
 import Schedule from "./pages/Schedule";
 import Dashboard from "./pages/Dashboard";
 import Contact from "./pages/Contact";
+import Blog from "./pages/Blog";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
@@ -90,7 +91,7 @@ function SignupPage() {
   return <Signup onSignup={handleSignup} authState={location.state} />;
 }
 
-function AppLayout({ isDarkMode, onToggleTheme }) {
+function AppLayout({ isDarkMode, onToggleTheme, isLowDataMode, onToggleLowData }) {
   const location = useLocation();
 
   const isAuthPage = ["/login", "/signup", "/register"].includes(
@@ -100,10 +101,13 @@ function AppLayout({ isDarkMode, onToggleTheme }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f7f7fb] text-[#271C5E]">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       {!isAuthPage && (
         <Navbar
           isDarkMode={isDarkMode}
           onToggleTheme={onToggleTheme}
+          isLowDataMode={isLowDataMode}
+          onToggleLowData={onToggleLowData}
         />
       )}
 
@@ -117,6 +121,7 @@ function AppLayout({ isDarkMode, onToggleTheme }) {
       )}
 
       <div
+        id="main-content"
         className={
           isAuthPage
             ? "flex-1"
@@ -140,6 +145,7 @@ function AppLayout({ isDarkMode, onToggleTheme }) {
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -158,10 +164,18 @@ export default function App() {
       return false;
     }
   });
+  const [isLowDataMode, setIsLowDataMode] = useState(() => {
+    try {
+      return window.localStorage.getItem("fitrack-low-data") === "on";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     document.documentElement.dataset.theme = isDarkMode ? "dark" : "light";
     document.documentElement.style.colorScheme = isDarkMode ? "dark" : "light";
+    document.documentElement.dataset.lowData = isLowDataMode ? "on" : "off";
 
     try {
       window.localStorage.setItem(
@@ -171,7 +185,18 @@ export default function App() {
     } catch {
       // Theme remains active even if storage is unavailable.
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, isLowDataMode]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        "fitrack-low-data",
+        isLowDataMode ? "on" : "off"
+      );
+    } catch {
+      // Low-data mode remains active even if storage is unavailable.
+    }
+  }, [isLowDataMode]);
 
   return (
     <AppProvider>
@@ -180,6 +205,10 @@ export default function App() {
           isDarkMode={isDarkMode}
           onToggleTheme={() =>
             setIsDarkMode((current) => !current)
+          }
+          isLowDataMode={isLowDataMode}
+          onToggleLowData={() =>
+            setIsLowDataMode((current) => !current)
           }
         />
       </BrowserRouter>

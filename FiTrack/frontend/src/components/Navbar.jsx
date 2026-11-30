@@ -3,6 +3,7 @@ import { useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import ThemeToggle from "./ThemeToggle";
+import { Gauge } from "lucide-react";
 
 const links = [
   ["/", "Home"],
@@ -11,10 +12,11 @@ const links = [
   ["/schedule", "Schedule"],
   ["/dashboard", "Dashboard"],
   ["/about", "About"],
+  ["/blog", "Blog"],
   ["/contact", "Contact"],
 ];
 
-export default function Navbar({ isDarkMode, onToggleTheme }) {
+export default function Navbar({ isDarkMode, onToggleTheme, isLowDataMode, onToggleLowData }) {
   const [open, setOpen] = useState(false);
   const { user, logout } = useApp();
   const navigate = useNavigate();
@@ -66,7 +68,7 @@ export default function Navbar({ isDarkMode, onToggleTheme }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="navbar-logout ml-2 rounded-md bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
+                className="navbar-logout ml-2 px-3 py-2 text-sm font-medium"
               >
                 Log out
               </button>
@@ -94,6 +96,17 @@ export default function Navbar({ isDarkMode, onToggleTheme }) {
             isDarkMode={isDarkMode}
             onToggle={onToggleTheme}
           />
+          <button
+            type="button"
+            onClick={onToggleLowData}
+            aria-label={isLowDataMode ? "Disable low-data mode" : "Enable low-data mode"}
+            aria-pressed={isLowDataMode}
+            title={isLowDataMode ? "Low-data mode on" : "Low-data mode off"}
+            className="theme-toggle hidden sm:flex"
+          >
+            <Gauge size={17} />
+            <span>{isLowDataMode ? "Lite on" : "Lite"}</span>
+          </button>
 
           {/* Mobile menu button */}
           <button
@@ -123,12 +136,20 @@ export default function Navbar({ isDarkMode, onToggleTheme }) {
               {label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={onToggleLowData}
+            aria-pressed={isLowDataMode}
+            className="mt-2 w-full rounded-md border border-[#271C5E]/15 px-3 py-2 text-left text-sm font-medium"
+          >
+            {isLowDataMode ? "Low-data mode: on" : "Low-data mode: off"}
+          </button>
           <div className="mt-2 flex flex-col gap-2 border-t border-slate-100 pt-2">
             {user ? (
               <button
                 type="button"
                 onClick={handleLogout}
-                className="navbar-logout rounded-md bg-slate-100 px-3 py-2 text-left text-sm font-medium text-slate-700"
+                className="navbar-logout px-3 py-2 text-left text-sm font-medium"
               >
                 Log out
               </button>
