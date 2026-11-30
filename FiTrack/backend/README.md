@@ -41,6 +41,21 @@ The Vite frontend proxies `/api` requests to `http://127.0.0.1:5000` during
 development. Start the frontend separately with `cd ../frontend && npm run dev`.
 For a separately hosted API, set `VITE_API_BASE_URL` to its `/api` URL.
 
+## Shared deployment
+
+The repository-root `render.yaml` defines a Render Blueprint with a Flask API
+and a static frontend. Deploy it from Render's Blueprint dashboard after
+connecting this repository. The API uses a persistent disk at `/var/data`, so
+new accounts are shared by all clients using the deployed API and survive
+restarts. The API service uses a paid plan because Render requires one for
+persistent disks; it must remain a single instance while using SQLite.
+
+Each local workspace that should use the shared accounts must set
+`VITE_API_BASE_URL` in `frontend/.env.local` to the deployed API URL ending in
+`/api`. That file is ignored by Git. The hosted database starts empty; accounts
+from existing local SQLite files are not synchronized automatically and must
+be imported separately.
+
 ## Project structure
 
 | File | Purpose |
