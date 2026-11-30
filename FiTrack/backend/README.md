@@ -41,26 +41,38 @@ The Vite frontend proxies `/api` requests to `http://127.0.0.1:5000` during
 development. Start the frontend separately with `cd ../frontend && npm run dev`.
 For a separately hosted API, set `VITE_API_BASE_URL` to its `/api` URL.
 
-## Shared deployment
+## Shared free hosting
 
-The repository-root `render.yaml` defines a Render Blueprint with a Flask API
-and a static frontend. Deploy it from Render's Blueprint dashboard after
-connecting this repository. The API uses a persistent disk at `/var/data`, so
-new accounts are shared by all clients using the deployed API and survive
-restarts. The API service uses a paid plan because Render requires one for
-persistent disks; it must remain a single instance while using SQLite.
+Use PythonAnywhere's Beginner plan for the Flask API and Cloudflare Pages for
+the Vite frontend. PythonAnywhere keeps the SQLite file in your account's home
+directory; the `pythonanywhere_wsgi.py` entry point defaults it to
+`~/fitrack.sqlite3` and requires a production `SECRET_KEY`.
 
-Each local workspace that should use the shared accounts must set
-`VITE_API_BASE_URL` in `frontend/.env.local` to the deployed API URL ending in
-`/api`. That file is ignored by Git. The hosted database starts empty; accounts
-from existing local SQLite files are not synchronized automatically and must
-be imported separately.
+The PythonAnywhere free plan provides one public web app, 512 MB of storage,
+and 100 CPU-seconds per day, with restricted outbound internet access. This is
+for low-traffic use, not a production workload. Keep the API on one instance
+while using SQLite.
+
+In PythonAnywhere, create a manual web app and install `requirements.txt` from
+`FiTrack/backend`. In the web app's private WSGI file, add the backend directory
+to `sys.path`, set a unique `SECRET_KEY` in `os.environ`, then import
+`application` from `pythonanywhere_wsgi`. Do not commit the secret. The SQLite
+database will be stored in your account home directory.
+
+For Cloudflare Pages, use `FiTrack/frontend` as the root directory, build with
+`npm ci && npm run build`, publish `dist`, and set `VITE_API_BASE_URL` to the
+PythonAnywhere app URL ending in `/api`. Local workspaces can use the same API
+URL in `frontend/.env.local`; that file is ignored by Git.
+
+The shared database starts empty. Existing accounts in local SQLite files are
+not synchronized automatically and must be imported separately.
 
 ## Project structure
 
 | File | Purpose |
 |---|---|
 | `app.py` | Creates the app, connects the DB, registers routes, CORS, JSON errors |
+| `pythonanywhere_wsgi.py` | PythonAnywhere WSGI entry point |
 | `config.py` | Settings (secret key, SQLite database file, CORS origin) |
 | `db.py` | **Database connection** (`get_db()`), `init_db()` |
 | `schema.sql` | **Table definitions** |
