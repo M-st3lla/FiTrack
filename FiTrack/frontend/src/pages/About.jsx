@@ -54,14 +54,12 @@ export default function About() {
     return (
         <main className="about-page">
             <section className="about-hero">
-                <p className="eyebrow text-white/60">Built for real life</p>
                 <h1>FITNESS<br />WITHOUT<br /><span>THE FUSS.</span></h1>
                 <p>FiTrack brings your training, nutrition and schedule into one simple, supportive space.</p>
                 <span className="about-spark" aria-hidden="true" />
             </section>
             <section className="about-story">
                 <div>
-                    <p className="eyebrow text-[#f86d29]">Why FiTrack</p>
                     <h2>Less planning.<br />More <span>doing.</span></h2>
                 </div>
                 <div className="about-story-copy">
@@ -70,7 +68,6 @@ export default function About() {
                 </div>
             </section>
             <section className="about-difference">
-                <p className="eyebrow">03 TARGET AUDIENCE AND CONSIDERATIONS</p>
                 <h2>What sets FiTrack apart</h2>
                 <p className="about-difference-intro">The distinct difference FiTrack offers.</p>
                 <div className="about-difference-grid">
@@ -85,7 +82,6 @@ export default function About() {
             </section>
             <section className="about-capabilities">
                 <div className="about-capabilities-title">
-                    <p className="eyebrow">One place to</p>
                     <h2>MOVE<br />FORWARD.</h2>
                 </div>
                 <ul>

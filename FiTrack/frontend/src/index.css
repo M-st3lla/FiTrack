@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Barlow", "Avenir Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #271C5E;
   background: var(--fitrack-paper);
   font-size: 17px;
@@ -27,9 +27,19 @@ body {
   min-height: 100vh;
   background-color: var(--fitrack-paper);
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(64, 35, 206, .055) 1px, transparent 1.3px),
-    radial-gradient(ellipse at 88% 8%, rgba(248, 109, 41, .07), transparent 32%);
-  background-size: 28px 28px, auto;
+    radial-gradient(ellipse at 8% 0%, rgba(64, 35, 206, .045), transparent 34%),
+    radial-gradient(ellipse at 92% 6%, rgba(248, 109, 41, .075), transparent 30%);
+  letter-spacing: .025em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.home-title {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
 button,
@@ -42,6 +52,16 @@ textarea {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #271C5E;
+  background: rgba(248, 109, 41, .35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fitrack-orange);
+  outline-offset: 3px;
 }
 
 .fitness-field {
@@ -151,8 +171,8 @@ html[data-theme="dark"] .fitness-field option {
 
 html[data-theme="dark"] body {
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .035) 1px, transparent 1.3px),
-    radial-gradient(ellipse at 88% 8%, rgba(248, 109, 41, .08), transparent 32%);
+    radial-gradient(ellipse at 8% 0%, rgba(255, 255, 255, .025), transparent 34%),
+    radial-gradient(ellipse at 92% 6%, rgba(248, 109, 41, .08), transparent 30%);
 }
 
 html[data-theme="dark"] .schedule-form .fitness-field {
@@ -313,19 +333,8 @@ html[data-theme="dark"] .theme-toggle:hover {
   bottom: 1.5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
-}
-
-.home-hero-index {
-  color: rgba(255, 255, 255, .7);
-  font-size: .8rem;
-  font-weight: 800;
-  letter-spacing: .15em;
-}
-
-.home-hero-index span {
-  color: var(--fitrack-orange);
 }
 
 .home-hero-actions {
@@ -365,19 +374,23 @@ html[data-theme="dark"] .theme-toggle:hover {
 .home-ticker {
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  gap: 1rem;
+  justify-content: space-evenly;
+  gap: clamp(.65rem, 2.8vw, 2rem);
   overflow: hidden;
   background: var(--fitrack-orange);
-  padding: 1rem 1.5rem;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
   color: #271C5E;
-  font-size: clamp(.85rem, 2vw, 1.3rem);
-  font-weight: 1000;
-  letter-spacing: .08em;
+  font-size: clamp(.75rem, 1.55vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: .14em;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
 }
 
 .home-ticker i {
+  color: rgba(39, 28, 94, .55);
   font-style: normal;
+  font-weight: 500;
 }
 
 .pattern-mark {
@@ -393,11 +406,6 @@ html[data-theme="dark"] .theme-toggle:hover {
 .pattern-mark:hover {
   filter: drop-shadow(0 8px 12px rgba(248, 109, 41, .32));
   transform: scale(1.06);
-}
-
-.home-ticker-mark {
-  width: 1.15rem;
-  height: 1.15rem;
 }
 
 .plan-note .pattern-mark {
@@ -705,13 +713,12 @@ html[data-theme="dark"] .theme-toggle:hover {
     display: none;
   }
 
-  .home-hero-index {
-    font-size: .65rem;
-  }
-
   .home-ticker {
-    justify-content: flex-start;
     white-space: nowrap;
+    gap: .45rem;
+    padding-inline: .85rem;
+    font-size: clamp(.62rem, 2.8vw, .78rem);
+    letter-spacing: .07em;
   }
 
   .pathway-section {
@@ -1937,4 +1944,58 @@ html[data-low-data="on"] .workout-card-visual {
   min-height: 1.5rem;
   background: transparent;
   border-bottom: 1px solid var(--fitrack-rule);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700 !important;
+  letter-spacing: .025em !important;
+}
+
+[class~="font-black"],
+[class~="font-extrabold"] {
+  font-weight: 700 !important;
+}
+
+[class~="font-bold"] {
+  font-weight: 600 !important;
+}
+
+[class~="font-semibold"] {
+  font-weight: 500 !important;
+}
+
+[class*="tracking-tight"],
+[class*="tracking-[-"] {
+  letter-spacing: .02em !important;
+}
+
+.eyebrow,
+.home-hero-mark > span,
+.home-hero-mark b,
+.button-orange,
+.button-outline-light,
+strong,
+b {
+  font-weight: 700 !important;
+}
+
+.home-hero-mark b,
+.pathway-name,
+.workout-stats b,
+.schedule-session-count {
+  letter-spacing: .025em !important;
+}
+
+.pathway-number,
+.workout-level-badge,
+.workout-goal-badge,
+.schedule-auth-link,
+.about-capabilities li span,
+.skip-link {
+  font-weight: 700 !important;
 }

@@ -87,9 +87,6 @@ export default function Home() {
             <section className="home-hero" ref={heroRef}>
                 <div className="home-hero-photo" ref={photoRef} aria-hidden="true" />
                 <div className="home-hero-light" ref={lightRef} aria-hidden="true" />
-                <div className="home-hero-copy">
-                    <p className="eyebrow text-white/75">A better routine starts here</p>
-                </div>
                 <h1 className="home-title" ref={titleRef} aria-label="FITRACK"><span>FI</span><b>TRACK</b></h1>
                 <p className="home-hero-description">
                     Workouts, food and plans that fit your life. No noise. Just a clear next step.
@@ -97,10 +94,8 @@ export default function Home() {
                 <div className="home-hero-mark" ref={markRef} aria-hidden="true">
                     <span>YOUR PACE</span>
                     <b>EVERY<br />DAY</b>
-                    <small>TRAINING / NUTRITION / PROGRESS</small>
                 </div>
                 <div className="home-hero-bottom">
-                    <div className="home-hero-index"><span>01</span> / EVERY DAY COUNTS</div>
                     <div className="home-hero-actions">
                         <Link to="/workouts" className="button-orange">Find your workout <span aria-hidden="true">↗</span></Link>
                         <Link to="/dashboard" className="button-outline-light">My progress</Link>
@@ -108,13 +103,15 @@ export default function Home() {
                 </div>
             </section>
 
-            <div className="home-ticker" aria-label="Train, fuel, repeat">
-                <span>TRAIN</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>FUEL</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>REPEAT</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>SHOW UP</span><i className="pattern-mark home-ticker-mark" aria-hidden="true" /><span>TRAIN</span>
+            <div className="home-ticker" aria-label="Browse, schedule, train, fuel">
+                <span>Browse</span><i aria-hidden="true">.</i>
+                <span>Schedule</span><i aria-hidden="true">.</i>
+                <span>Train</span><i aria-hidden="true">.</i>
+                <span>Fuel</span>
             </div>
 
             <section className="pathway-section">
                 <div className="pathway-heading">
-                    <p className="eyebrow">The FiTrack method</p>
                     <h2>GOOD DAYS<br /><span>ADD UP.</span></h2>
                 </div>
                 <div className="pathway-list">
@@ -131,7 +128,6 @@ export default function Home() {
 
             <section id="start" className="home-plan">
                 <div className="home-plan-copy">
-                    <p className="eyebrow text-white/65">Start where you are</p>
                     <h2>MAKE A PLAN.<br /><span>MAKE IT YOURS.</span></h2>
                     <p>Set a goal that feels right for you. FiTrack will turn it into a weekly path you can actually follow.</p>
                     <div className="plan-note"><span className="pattern-mark" aria-hidden="true" /> Small steps. Real momentum.</div>

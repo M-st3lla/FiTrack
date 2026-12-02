@@ -417,7 +417,6 @@ function GoalFormFields({
             aria-labelledby="goal-auth-title"
             className="goal-auth-prompt-panel"
           >
-            <p className="eyebrow text-[#f86d29]">One more step</p>
             <h2 id="goal-auth-title">Save your personal plan</h2>
             <p>
               Create an account or log in to save your details and build your

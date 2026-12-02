@@ -190,10 +190,6 @@ export default function Dashboard() {
             {/* Dashboard heading */}
             <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#271C5E]/10 pb-7">
                 <div>
-                    <p className="eyebrow text-[#f86d29]">
-                        Your training log
-                    </p>
-
                     <h1 className="mt-2 text-5xl font-black tracking-[-.07em] md:text-7xl">
                         THE WORK<br className="sm:hidden" /> SO FAR.
                     </h1>

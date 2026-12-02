@@ -207,7 +207,6 @@ export default function Schedule() {
                     className="schedule-form"
                 >
                     <div className="schedule-form-heading">
-                        <p className="eyebrow">Plan your week</p>
                         <h2>Make time to move.</h2>
                         <p>Choose your training days and set a start time for each session.</p>
                     </div>
@@ -391,7 +390,6 @@ export default function Schedule() {
                 <section className="schedule-sessions">
                     <div className="schedule-sessions-heading">
                         <div>
-                            <p className="eyebrow">Your training log</p>
                             <h2>Your sessions</h2>
                         </div>
                         <span className="schedule-session-count">

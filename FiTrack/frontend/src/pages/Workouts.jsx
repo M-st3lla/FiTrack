@@ -112,7 +112,6 @@ export default function Workouts() {
                             <div className="workout-card-content">
                                 <div className="workout-card-heading">
                                     <div>
-                                        <p className="eyebrow">Training plan</p>
                                         <h2>{workout.name}</h2>
                                     </div>
                                     {profile?.goal === workout.id && (

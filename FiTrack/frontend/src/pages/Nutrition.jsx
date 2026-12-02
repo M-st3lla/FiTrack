@@ -32,7 +32,6 @@ export default function Nutrition() {
             </label>
 
             <div className="nutrition-summary">
-                <span className="eyebrow">The focus</span>
                 <p>{data.summary}</p>
             </div>
 
@@ -65,7 +64,6 @@ export default function Nutrition() {
                 </section>
 
                 <section className="nutrition-tips">
-                    <p className="eyebrow text-white/55">Keep in mind</p>
                     <h2 className="mt-2 text-3xl font-black">Quick tips</h2>
                     <ul className="mt-4 space-y-3 text-sm text-white/65">
                         {data.tips.map((t) => (

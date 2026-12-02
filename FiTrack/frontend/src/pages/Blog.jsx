@@ -74,7 +74,6 @@ export default function Blog() {
         <main className="pb-12">
             <section className="relative mb-12 overflow-hidden bg-[#271C5E] px-6 py-12 text-white sm:px-10 sm:py-16 lg:mb-16 lg:px-14">
                 <div className="relative z-10 max-w-4xl">
-                    <p className="eyebrow text-[#f86d29]">FiTrack / The journal</p>
                     <h1 id="blog-title" className="mt-5 text-5xl font-black leading-[.92] tracking-[-.07em] sm:text-6xl lg:text-7xl">
                         MOVE WELL.
                         <br />

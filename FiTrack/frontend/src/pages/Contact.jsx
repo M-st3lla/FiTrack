@@ -62,7 +62,6 @@ export default function Contact() {
 
             <div className="contact-layout">
                 <aside className="contact-callout">
-                    <span className="eyebrow">We’re here</span>
                     <strong>GOOD<br />ENERGY<br />ONLY.</strong>
                     <p>Send a note and help us make FiTrack better for your training routine.</p>
                     <nav aria-label="Social media" className="relative z-10 mt-6 flex flex-wrap gap-3 text-[#f1e9dc]">
